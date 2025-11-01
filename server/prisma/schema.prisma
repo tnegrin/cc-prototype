@@ -50,3 +50,58 @@ model Invite {
   revokedBy               User?     @relation("RevokedByUser", fields: [revokedById], references: [id])
   revokedById             String?   @db.Uuid
 }
+
+model TreatmentCenter {
+  id                      String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                    String
+  location                String
+  contactInfo             String
+  availableBeds           Int          @default(0)
+  reservedBeds            Int          @default(0)
+  eligibilityCriteria     String?
+  servicesOffered         String?
+  exclusionList           String?
+  updateMethod            String?
+  applications            Application[]
+  updatedAt               DateTime     @updatedAt
+  createdAt               DateTime     @default(now())
+}
+
+model OutreachWorker {
+  id                      String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                    String
+  team                    String?
+  contactInfo             String?
+  platform                String?
+  applications            Application[]
+  updatedAt               DateTime     @updatedAt
+  createdAt               DateTime     @default(now())
+}
+
+model Client {
+  id                      String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  identifier              String?
+  name                    String
+  description             String?
+  pets                    Boolean      @default(false)
+  qualifications          String?
+  servicesNeeded          String?
+  applications            Application[]
+  updatedAt               DateTime     @updatedAt
+  createdAt               DateTime     @default(now())
+}
+
+model Application {
+  id                      String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  status                  String            @default("pending") // pending, approved, denied
+  clientId                String            @db.Uuid
+  client                  Client            @relation(fields: [clientId], references: [id])
+  treatmentCenterId        String            @db.Uuid
+  treatmentCenter         TreatmentCenter   @relation(fields: [treatmentCenterId], references: [id])
+  outreachWorkerId        String            @db.Uuid
+  outreachWorker          OutreachWorker    @relation(fields: [outreachWorkerId], references: [id])
+  notes                   String?
+  reviewedAt              DateTime?
+  updatedAt               DateTime          @updatedAt
+  createdAt               DateTime          @default(now())
+}

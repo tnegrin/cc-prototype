@@ -14,9 +14,7 @@ const instance = axios.create({
 instance.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response.status === StatusCodes.UNAUTHORIZED) {
-      window.location = '/login';
-    }
+    // Auth not required for MVP
     return Promise.reject(error);
   }
 );
@@ -147,6 +145,50 @@ const Api = {
     },
     update (id, data) {
       return instance.patch(`/api/users/${id}`, data).catch(handleError);
+    },
+  },
+  treatmentCenters: {
+    index (page = 1) {
+      return instance.get('/api/treatment-centers', { params: { page } });
+    },
+    create (data) {
+      return instance.post('/api/treatment-centers', data).catch(handleError);
+    },
+    get (id) {
+      return instance.get(`/api/treatment-centers/${id}`);
+    },
+    update (id, data) {
+      return instance.patch(`/api/treatment-centers/${id}`, data).catch(handleError);
+    },
+  },
+  clients: {
+    create (data) {
+      return instance.post('/api/clients', data).catch(handleError);
+    },
+    get (id) {
+      return instance.get(`/api/clients/${id}`);
+    },
+    update (id, data) {
+      return instance.patch(`/api/clients/${id}`, data).catch(handleError);
+    },
+  },
+  applications: {
+    index (page = 1, filters = {}) {
+      return instance.get('/api/applications', { params: { page, ...filters } });
+    },
+    create (data) {
+      return instance.post('/api/applications', data).catch(handleError);
+    },
+    get (id) {
+      return instance.get(`/api/applications/${id}`);
+    },
+    update (id, data) {
+      return instance.patch(`/api/applications/${id}`, data).catch(handleError);
+    },
+  },
+  outreachWorkers: {
+    create (data) {
+      return instance.post('/api/outreach-workers', data).catch(handleError);
     },
   },
 };

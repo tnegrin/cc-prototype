@@ -21,6 +21,8 @@ import InvitesRoutes from './Invites/InvitesRoutes';
 import PasswordsRoutes from './Passwords/PasswordsRoutes';
 import Register from './Register';
 import UsersRoutes from './Users/UsersRoutes';
+import OutreachRoutes from './Outreach/OutreachRoutes';
+import ProviderRoutes from './Provider/ProviderRoutes';
 
 const AdminRoutes = lazy(() => import('./Admin/AdminRoutes'));
 
@@ -61,6 +63,8 @@ function App () {
                           <Route path='/invites/*' element={<InvitesRoutes />} />
                           {staticContext?.env?.VITE_FEATURE_REGISTRATION === 'true' && <Route path='/register' element={<Register />} />}
                           <Route path='/account/*' element={<UsersRoutes />} />
+                          <Route path='/outreach/*' element={<OutreachRoutes />} />
+                          <Route path='/provider/*' element={<ProviderRoutes />} />
                           <Route
                             path='/admin/*' element={
                               <Suspense fallback={<Container ta='center'><Loader /></Container>}>
