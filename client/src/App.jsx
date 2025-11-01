@@ -23,6 +23,7 @@ import Register from './Register';
 import UsersRoutes from './Users/UsersRoutes';
 import OutreachRoutes from './Outreach/OutreachRoutes';
 import ProviderRoutes from './Provider/ProviderRoutes';
+import NotFound from './NotFound';
 
 const AdminRoutes = lazy(() => import('./Admin/AdminRoutes'));
 
@@ -72,6 +73,7 @@ function App () {
                               </Suspense>
                             }
                           />
+                          <Route path='*' element={<NotFound />} />
                         </Routes>
                       </AppRedirects>
                     }
