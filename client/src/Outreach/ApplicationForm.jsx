@@ -131,6 +131,15 @@ function ApplicationForm () {
             <Stack w={{ base: '100%', xs: 600 }}>
               {form.errors?._form && <Alert color='red'>{form.errors._form}</Alert>}
 
+              <Select
+                {...form.getInputProps('treatmentCenterId')}
+                key={form.key('treatmentCenterId')}
+                label='Treatment Center'
+                required
+                data={centers.map(c => ({ value: c.id, label: c.name }))}
+                searchable
+              />
+
               <Title order={3}>Client Information</Title>
               <TextInput
                 {...form.getInputProps('clientName')}
@@ -186,14 +195,6 @@ function ApplicationForm () {
               />
 
               <Title order={3}>Application Details</Title>
-              <Select
-                {...form.getInputProps('treatmentCenterId')}
-                key={form.key('treatmentCenterId')}
-                label='Treatment Center'
-                required
-                data={centers.map(c => ({ value: c.id, label: c.name }))}
-                searchable
-              />
               <Textarea
                 {...form.getInputProps('notes')}
                 key={form.key('notes')}

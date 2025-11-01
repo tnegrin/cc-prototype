@@ -38,43 +38,45 @@ function TreatmentCentersList () {
             <div>Loading...</div>
           ) : (
             <>
-              <Table>
-                <Table.Thead>
-                  <Table.Tr>
-                    <Table.Th>Name</Table.Th>
-                    <Table.Th>Location</Table.Th>
-                    <Table.Th>Available Beds</Table.Th>
-                    <Table.Th>Reserved Beds</Table.Th>
-                    <Table.Th>Total Beds</Table.Th>
-                    <Table.Th>Actions</Table.Th>
-                  </Table.Tr>
-                </Table.Thead>
-                <Table.Tbody>
-                  {treatmentCenters.map((center) => (
-                    <Table.Tr key={center.id}>
-                      <Table.Td>{center.name}</Table.Td>
-                      <Table.Td>{center.location}</Table.Td>
-                      <Table.Td>
-                        <Badge color={center.availableBeds > 0 ? 'green' : 'red'}>
-                          {center.availableBeds}
-                        </Badge>
-                      </Table.Td>
-                      <Table.Td>{center.reservedBeds}</Table.Td>
-                      <Table.Td>{center.availableBeds + center.reservedBeds}</Table.Td>
-                      <Table.Td>
-                        <Button
-                          component={Link}
-                          to={`/admin/treatment-centers/${center.id}`}
-                          variant='subtle'
-                          size='xs'
-                        >
-                          View
-                        </Button>
-                      </Table.Td>
+              <Table.ScrollContainer>
+                <Table>
+                  <Table.Thead>
+                    <Table.Tr>
+                      <Table.Th>Name</Table.Th>
+                      <Table.Th>Location</Table.Th>
+                      <Table.Th>Available Beds</Table.Th>
+                      <Table.Th>Reserved Beds</Table.Th>
+                      <Table.Th>Total Beds</Table.Th>
+                      <Table.Th>Actions</Table.Th>
                     </Table.Tr>
-                  ))}
-                </Table.Tbody>
-              </Table>
+                  </Table.Thead>
+                  <Table.Tbody>
+                    {treatmentCenters.map((center) => (
+                      <Table.Tr key={center.id}>
+                        <Table.Td>{center.name}</Table.Td>
+                        <Table.Td>{center.location}</Table.Td>
+                        <Table.Td>
+                          <Badge color={center.availableBeds > 0 ? 'green' : 'red'}>
+                            {center.availableBeds}
+                          </Badge>
+                        </Table.Td>
+                        <Table.Td>{center.reservedBeds}</Table.Td>
+                        <Table.Td>{center.availableBeds + center.reservedBeds}</Table.Td>
+                        <Table.Td>
+                          <Button
+                            component={Link}
+                            to={`/admin/treatment-centers/${center.id}`}
+                            variant='subtle'
+                            size='xs'
+                          >
+                            View
+                          </Button>
+                        </Table.Td>
+                      </Table.Tr>
+                    ))}
+                  </Table.Tbody>
+                </Table>
+              </Table.ScrollContainer>
               <Pagination page={page} lastPage={lastPage} setPage={setPage} />
             </>
           )}

@@ -47,8 +47,8 @@ function ApplicationsList () {
               <Table>
                 <Table.Thead>
                   <Table.Tr>
-                    <Table.Th>Client Name</Table.Th>
                     <Table.Th>Treatment Center</Table.Th>
+                    <Table.Th>Client Name</Table.Th>
                     <Table.Th>Status</Table.Th>
                     <Table.Th>Submitted</Table.Th>
                   </Table.Tr>
@@ -56,8 +56,8 @@ function ApplicationsList () {
                 <Table.Tbody>
                   {applications.map((app) => (
                     <Table.Tr key={app.id}>
-                      <Table.Td>{app.client?.name || 'N/A'}</Table.Td>
                       <Table.Td>{app.treatmentCenter?.name || 'N/A'}</Table.Td>
+                      <Table.Td>{app.client?.name || 'N/A'}</Table.Td>
                       <Table.Td>
                         <Badge color={getStatusColor(app.status)}>
                           {app.status}
