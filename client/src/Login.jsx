@@ -1,0 +1,91 @@
+import { useEffect } from 'react';
+import { useNavigate, Link, useLocation, useSearchParams } from 'react-router';
+import { Alert, Box, Button, Container, Fieldset, Group, Stack, TextInput, Title } from '@mantine/core';
+import { hasLength, isEmail, useForm } from '@mantine/form';
+import { useMutation } from '@tanstack/react-query';
+import { Head } from '@unhead/react';
+
+import Api from './Api';
+import { useAuthContext } from './AuthContext';
+import { useStaticContext } from './StaticContext';
+
+function Login () {
+  const staticContext = useStaticContext();
+  const authContext = useAuthContext();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+
+  const from = location.state?.from || searchParams.get('from') || '/';
+
+  useEffect(() => {
+    if (authContext.user) {
+      navigate(from, { replace: true });
+    }
+  }, [authContext.user, from, navigate]);
+
+  const form = useForm({
+    mode: 'uncontrolled',
+    initialValues: {
+      email: '',
+      password: '',
+    },
+    validate: {
+      email: isEmail('Please enter a valid email address.'),
+      password: hasLength({ min: 8 }, 'Passwords must be at least 8 characters.'),
+    },
+  });
+
+  const onSubmitMutation = useMutation({
+    mutationFn: ({ email, password }) => Api.auth.login(email, password),
+    onSuccess: () => navigate(from, { replace: true }),
+    onError: (errors) => form.setErrors(errors),
+    onSettled: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+  });
+
+  return (
+    <>
+      <Head>
+        <title>Log in</title>
+      </Head>
+      <Container>
+        <Title mb='md'>Log in</Title>
+        <form onSubmit={form.onSubmit(onSubmitMutation.mutateAsync)}>
+          <Fieldset disabled={onSubmitMutation.isPending} variant='unstyled'>
+            <Stack w={{ base: '100%', xs: 320 }}>
+              {location.state?.flash && <Alert>{location.state?.flash}</Alert>}
+              {form.errors._form && <Alert color='red'>{form.errors._form}</Alert>}
+              <TextInput
+                {...form.getInputProps('email')}
+                key={form.key('email')}
+                label='Email'
+              />
+              <TextInput
+                {...form.getInputProps('password')}
+                key={form.key('password')}
+                label='Password'
+                type='password'
+              />
+              <Group>
+                <Button type='submit'>
+                  Submit
+                </Button>
+              </Group>
+              <Box>
+                <Link to='/passwords/forgot'>Forgot your password?</Link>
+                {staticContext?.env?.VITE_FEATURE_REGISTRATION === 'true' && (
+                  <>
+                    <br />
+                    <Link to='/register'>Need an account?</Link>
+                  </>
+                )}
+              </Box>
+            </Stack>
+          </Fieldset>
+        </form>
+      </Container>
+    </>
+  );
+}
+
+export default Login;
