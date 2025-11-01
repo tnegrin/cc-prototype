@@ -9,13 +9,14 @@ const InviteAttributesSchema = z.object({
     .string()
     .min(2, 'First name must be between 2 and 30 characters long')
     .max(30, 'First name must be between 2 and 30 characters long'),
-  lastName: z
+  lastName: z.preprocess((val) => val === '' ? null : val, z
     .string()
     .min(2, 'Last name must be between 2 and 30 characters long')
     .max(30, 'Last name must be between 2 and 30 characters long')
-    .optional(),
+    .nullable()
+    .optional()),
   email: z.string().email('Please enter a valid email address.'),
-  message: z.string().optional(),
+  message: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
 });
 
 const InviteResponseSchema = InviteAttributesSchema.extend({

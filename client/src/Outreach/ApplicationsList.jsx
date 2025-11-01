@@ -14,7 +14,7 @@ function ApplicationsList () {
   const [page, setPage] = React.useState(1);
   const { data: response, isLoading } = useQuery({
     queryKey: ['applications', 'outreach', page],
-    queryFn: () => Api.applications.index(page, { status: 'pending' }), // Show all for now
+    queryFn: () => Api.applications.index(page), // Show all applications regardless of status
   });
 
   const applications = response?.data || [];

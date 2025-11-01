@@ -9,10 +9,10 @@ const TreatmentCenterAttributesSchema = z.object({
   contactInfo: z.string().min(1, 'Contact info is required'),
   availableBeds: z.number().int().min(0).default(0),
   reservedBeds: z.number().int().min(0).default(0),
-  eligibilityCriteria: z.string().optional(),
-  servicesOffered: z.string().optional(),
-  exclusionList: z.string().optional(),
-  updateMethod: z.string().optional(),
+  eligibilityCriteria: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
+  servicesOffered: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
+  exclusionList: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
+  updateMethod: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
 });
 
 const TreatmentCenterResponseSchema = TreatmentCenterAttributesSchema.extend({

@@ -23,7 +23,15 @@ function AdminInviteForm () {
   });
 
   const onSubmitMutation = useMutation({
-    mutationFn: (values) => Api.invites.create(values),
+    mutationFn: (values) => {
+      // Convert empty strings to null for optional fields
+      const cleanedValues = {
+        ...values,
+        lastName: values.lastName?.trim() || null,
+        message: values.message?.trim() || null,
+      };
+      return Api.invites.create(cleanedValues);
+    },
     onSuccess: () => navigate('/admin/invites', { flash: 'Invite sent!' }),
     onError: (errors) => form.setErrors(errors),
     onSettled: () => window.scrollTo({ top: 0, behavior: 'smooth' }),

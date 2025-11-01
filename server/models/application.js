@@ -10,7 +10,7 @@ const ApplicationAttributesSchema = z.object({
   clientId: z.string().uuid(),
   treatmentCenterId: z.string().uuid(),
   outreachWorkerId: z.string().uuid(),
-  notes: z.string().optional(),
+  notes: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
 });
 
 const ApplicationResponseSchema = ApplicationAttributesSchema.extend({
@@ -18,11 +18,11 @@ const ApplicationResponseSchema = ApplicationAttributesSchema.extend({
   reviewedAt: z.coerce.date().nullable(),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
-});
+}).passthrough(); // Allow extra fields (client, treatmentCenter, outreachWorker) added by Prisma includes
 
 const ApplicationUpdateSchema = z.object({
   status: ApplicationStatusSchema.optional(),
-  notes: z.string().optional(),
+  notes: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
 });
 
 export class Application extends Base {

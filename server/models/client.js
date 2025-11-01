@@ -4,12 +4,12 @@ import { z } from 'zod';
 import Base from './base.js';
 
 const ClientAttributesSchema = z.object({
-  identifier: z.string().optional(),
+  identifier: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
   name: z.string().min(1, 'Name is required'),
-  description: z.string().optional(),
+  description: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
   pets: z.boolean().default(false),
-  qualifications: z.string().optional(),
-  servicesNeeded: z.string().optional(),
+  qualifications: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
+  servicesNeeded: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
 });
 
 const ClientResponseSchema = ClientAttributesSchema.extend({

@@ -5,9 +5,9 @@ import Base from './base.js';
 
 const OutreachWorkerAttributesSchema = z.object({
   name: z.string().min(1, 'Name is required'),
-  team: z.string().optional(),
-  contactInfo: z.string().optional(),
-  platform: z.string().optional(),
+  team: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
+  contactInfo: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
+  platform: z.preprocess((val) => val === '' ? null : val, z.string().nullable().optional()),
 });
 
 const OutreachWorkerResponseSchema = OutreachWorkerAttributesSchema.extend({

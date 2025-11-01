@@ -85,11 +85,11 @@ function ApplicationForm () {
       // First create client
       const clientData = {
         name: values.clientName,
-        identifier: values.clientIdentifier || null,
-        description: values.clientDescription || null,
-        pets: values.clientPets,
-        qualifications: values.clientQualifications || null,
-        servicesNeeded: values.clientServicesNeeded || null,
+        identifier: values.clientIdentifier?.trim() || null,
+        description: values.clientDescription?.trim() || null,
+        pets: values.clientPets ?? false,
+        qualifications: values.clientQualifications?.trim() || null,
+        servicesNeeded: values.clientServicesNeeded?.trim() || null,
       };
       const clientResponse = await createClientMutation.mutateAsync(clientData);
       const newClientId = clientResponse.data.id;
@@ -97,8 +97,8 @@ function ApplicationForm () {
       // Create outreach worker (simplified - in production would lookup)
       const workerData = {
         name: values.outreachWorkerName,
-        team: values.outreachWorkerTeam || null,
-        contactInfo: values.outreachWorkerContactInfo || null,
+        team: values.outreachWorkerTeam?.trim() || null,
+        contactInfo: values.outreachWorkerContactInfo?.trim() || null,
       };
       const workerResponse = await Api.outreachWorkers.create(workerData);
       const newWorkerId = workerResponse.data.id;
@@ -108,7 +108,7 @@ function ApplicationForm () {
         clientId: newClientId,
         treatmentCenterId: values.treatmentCenterId,
         outreachWorkerId: newWorkerId,
-        notes: values.notes || null,
+        notes: values.notes?.trim() || null,
       };
       await createApplicationMutation.mutateAsync(applicationData);
     } catch (error) {

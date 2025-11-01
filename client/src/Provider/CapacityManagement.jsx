@@ -35,7 +35,7 @@ function CapacityManagement () {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['treatment-center', centerId] });
       queryClient.invalidateQueries({ queryKey: ['treatment-centers'] });
-      navigate('/provider', { state: { flash: 'Capacity updated successfully!' } });
+      navigate(`/provider${centerId ? `?centerId=${centerId}` : ''}`, { state: { flash: 'Capacity updated successfully!' } });
     },
   });
 
@@ -46,6 +46,15 @@ function CapacityManagement () {
       reservedBeds,
     });
   };
+
+  if (!centerId) {
+    return (
+      <Container>
+        <Alert color='red'>No treatment center selected. Please select a treatment center from the applications page.</Alert>
+        <Button mt='md' onClick={() => navigate('/provider')}>Back to Applications</Button>
+      </Container>
+    );
+  }
 
   if (!center) {
     return <div>Loading...</div>;
@@ -82,7 +91,7 @@ function CapacityManagement () {
                 <Button disabled={updateMutation.isPending} type='submit'>
                   Update Capacity
                 </Button>
-                <Button variant='subtle' onClick={() => navigate('/provider')}>
+                <Button variant='subtle' onClick={() => navigate(`/provider${centerId ? `?centerId=${centerId}` : ''}`)}>
                   Cancel
                 </Button>
               </Group>

@@ -51,7 +51,15 @@ function CreateTreatmentCenter () {
         <Title mb='md'>Create Treatment Center</Title>
         <form onSubmit={form.onSubmit((values) => {
           setSuccess(false);
-          onSubmitMutation.mutateAsync(values);
+          // Convert empty strings to null for optional fields
+          const cleanedValues = {
+            ...values,
+            eligibilityCriteria: values.eligibilityCriteria?.trim() || null,
+            servicesOffered: values.servicesOffered?.trim() || null,
+            exclusionList: values.exclusionList?.trim() || null,
+            updateMethod: values.updateMethod?.trim() || null,
+          };
+          onSubmitMutation.mutateAsync(cleanedValues);
         })}>
           <Fieldset disabled={onSubmitMutation.isPending} variant='unstyled'>
             <Stack w={{ base: '100%', xs: 600 }}>

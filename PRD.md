@@ -64,14 +64,17 @@ Additionally, system-wide capacity measurements are valuable for administrators 
 |--------------|----------------|---------------|
 | Outreach Worker | Reserve a bed or service: As an Outreach Worker, I want to reserve a bed (e.g., SRO, ASC, UX addiction, etc.) so that I can secure placement for a client. | P1 |
 | Outreach Worker | Qualify a client: As an Outreach Worker, I want to collect the information needed to qualify a client, so that I can submit a complete application. | P1 |
-| Outreach Worker | Receive application status updates: As an Outreach Worker, I want to receive real-time updates on a client’s application so I know when it’s been accepted or denied. | P3 |
+| Outreach Worker | Review application history: As an Outreach Worker, I want to review my history of applications so I can track the status of my submitted requests. | P1 |
+| Outreach Worker | Receive application status updates: As an Outreach Worker, I want to receive real-time updates on a client's application so I know when it's been accepted or denied. | P3 |
 | Outreach Worker | Mobile-first and voice input: As a user, I need a mobile-first interface with optional voice/speech input, so I can operate in the field without typing. | P3 |
 | Treatment Provider | Update available beds: As a Treatment Provider, I want to be able to update the available beds at my facility. *(Cadence TBD)* | P1 |
 | Treatment Provider | Review and act on incoming requests: As a Treatment Provider, I want to receive and review client applications, so that I can approve or deny them promptly. | P1 |
-| Treatment Provider | Manage notifications and availability: As a Treatment Provider, I want to update my facility’s bed or service availability, so Street Teams see accurate information. | P3 |
+| Treatment Provider | Review application history: As a Treatment Provider, I want to review my history of applications so I can track all requests I've reviewed. | P1 |
+| Treatment Provider | Manage notifications and availability: As a Treatment Provider, I want to update my facility's bed or service availability, so Street Teams see accurate information. | P3 |
 | Treatment Provider | Monitor incoming activity: As a Treatment Provider, I want to view all incoming requests in a browser dashboard, so I can respond efficiently. | P4 |
-| Administrator | Real-time synchronization: As a system, I need to support real-time updates between Street Team and Provider dashboards, so all users see the latest data. | P2 |
 | Administrator | System-wide view: As an Administrator, I need a view of all the beds in the system. | P1 |
+| Administrator | Review application history: As an Administrator, I want to review the history of all applications so I can monitor system activity and track outcomes. | P1 |
+| Administrator | Real-time synchronization: As a system, I need to support real-time updates between Street Team and Provider dashboards, so all users see the latest data. | P2 |
 </details>
 
 ---

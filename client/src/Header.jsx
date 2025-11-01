@@ -45,6 +45,12 @@ function Header ({ opened, close, toggle }) {
           <Anchor component={NavLink} aria-current='page' to='/' onClick={close}>
             Home
           </Anchor>
+          <Anchor component={NavLink} to='/outreach' onClick={close}>
+            Outreach
+          </Anchor>
+          <Anchor component={NavLink} to='/provider' onClick={close}>
+            Provider
+          </Anchor>
           {user && (
             <>
               {user.isAdmin && (
@@ -53,6 +59,7 @@ function Header ({ opened, close, toggle }) {
                     <Anchor component={NavLink} to='/admin'>Admin</Anchor>
                   </Menu.Target>
                   <Menu.Dropdown>
+                    <Menu.Item><Anchor component={NavLink} to='/admin/treatment-centers'>Treatment Centers</Anchor></Menu.Item>
                     <Menu.Item><Anchor component={NavLink} to='/admin/invites'>Invites</Anchor></Menu.Item>
                     <Menu.Item><Anchor component={NavLink} to='/admin/users'>Users</Anchor></Menu.Item>
                   </Menu.Dropdown>
